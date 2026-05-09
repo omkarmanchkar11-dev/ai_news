@@ -1,0 +1,16 @@
+{
+  "name": "ai-news-intelligence-platform",
+  "version": "1.0.0",
+  "description": "AI-powered news dashboard with NewsData.io ingestion, SQLite storage, and a premium web UI.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "ingest": "node src/pipeline.js",
+    "seed": "node scripts/seed-sample.js",
+    "clear-samples": "node scripts/clear-samples.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

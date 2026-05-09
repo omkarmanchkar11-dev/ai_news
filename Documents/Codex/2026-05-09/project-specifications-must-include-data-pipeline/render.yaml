@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ai-news-intelligence-platform
+    env: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: ./data/news-intelligence.sqlite
+      - key: NEWS_QUERY
+        value: technology OR business
+      - key: NEWS_LANGUAGE
+        value: en
+      - key: NEWS_MAX_PAGES
+        value: "10"
+      - key: NEWSDATA_API_KEY
+        sync: false

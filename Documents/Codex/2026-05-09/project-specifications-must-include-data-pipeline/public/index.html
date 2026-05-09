@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>News Intelligence</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI-Powered News Intelligence</p>
+        <h1>Signals from live news, distilled for decisions.</h1>
+        <p class="hero-copy">Track market, technology, policy, and global stories with AI summaries, sentiment, and concise decision signals.</p>
+      </div>
+      <button id="ingestButton" class="primary-button" type="button">Refresh News</button>
+    </header>
+
+    <section class="headline-strip" aria-label="Moving headlines">
+      <strong>Top Headlines</strong>
+      <div class="ticker-window">
+        <div id="headlineTicker" class="ticker-track"></div>
+      </div>
+    </section>
+
+    <main>
+      <section class="toolbar" aria-label="Dashboard filters">
+        <div class="search-heading">
+          <span>Search Intelligence</span>
+          <strong>Find articles, companies, topics, or sources</strong>
+        </div>
+        <label class="search-field">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Company, topic, source, country">
+        </label>
+        <label>
+          <span>Sentiment</span>
+          <select id="sentimentFilter">
+            <option value="">All sentiment</option>
+            <option value="positive">Positive</option>
+            <option value="neutral">Neutral</option>
+            <option value="negative">Negative</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="metrics" aria-label="News metrics">
+        <article><span>Total articles</span><strong id="totalMetric">0</strong></article>
+        <article><span>Positive</span><strong id="positiveMetric">0</strong></article>
+        <article><span>Neutral</span><strong id="neutralMetric">0</strong></article>
+        <article><span>Negative</span><strong id="negativeMetric">0</strong></article>
+      </section>
+
+      <section class="content-grid">
+        <section>
+          <div class="section-heading">
+            <h2>Article Intelligence</h2>
+            <p id="statusText">Loading articles...</p>
+          </div>
+          <div class="option-bar" aria-label="Article feed options">
+            <button class="option-tab active" type="button" data-feed-mode="trending">Trending</button>
+            <button class="option-tab" type="button" data-feed-mode="latest">Latest</button>
+            <button class="option-tab" type="button" data-feed-mode="nearby">Nearby</button>
+          </div>
+          <div id="articleList" class="article-list"></div>
+          <nav class="pagination" aria-label="Article pagination">
+            <button id="prevPageButton" class="secondary-button" type="button">Previous</button>
+            <span id="pageStatus">Page 1 of 1</span>
+            <button id="nextPageButton" class="secondary-button" type="button">Next</button>
+          </nav>
+        </section>
+
+        <aside class="source-panel">
+          <h2>Source Mix</h2>
+          <div id="sourceList"></div>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="articleModal" class="article-modal" aria-labelledby="modalTitle">
+      <div class="modal-shell">
+        <button id="closeModalButton" class="modal-close" type="button" aria-label="Close article details">Close</button>
+        <img id="modalImage" class="modal-image" alt="">
+        <div class="modal-content">
+          <div id="modalMeta" class="modal-meta"></div>
+          <h2 id="modalTitle"></h2>
+          <p id="modalSummary" class="modal-summary"></p>
+          <section>
+            <h3>AI Insights</h3>
+            <ul id="modalInsights" class="modal-insights"></ul>
+          </section>
+          <a id="modalLink" class="modal-link" href="#" target="_blank" rel="noreferrer">Open Original Article</a>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
